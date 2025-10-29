@@ -1,4 +1,4 @@
-\# Secure Password Generator
+# Secure Password Generator
 
 
 
@@ -6,73 +6,59 @@ A command-line tool for generating cryptographically secure passwords, built wit
 
 
 
-\## Why "Secure"?
+## Why "Secure"?
 
 
 
 This tool is built for security-conscious users. Unlike simple generators, it:
 
-\* \*\*Uses the `secrets` module:\*\* Employs Python's `secrets` module for generating cryptographically strong random numbers, instead of the non-secure `random` module.
+* **Uses the `secrets` module:** Employs Python's `secrets` module for generating cryptographically strong random numbers, instead of the non-secure `random` module.
 
-\* \*\*Guarantees Complexity:\*\* The generator ensures that at least one character from each specified set (uppercase, lowercase, digits, symbols) is included.
+* **Guarantees Complexity:** The generator ensures that at least one character from each specified set (uppercase, lowercase, digits, symbols) is included.
 
-\* \*\*Calculates Entropy:\*\* After generation, the tool calculates and displays the password's entropy in bits, giving a clear, mathematical measure of its strength.
-
-
-
-\## Features
-
-\* Generate passwords of any length.
-
-\* Customize character sets (include/exclude uppercase, lowercase, digits, symbols).
-
-\* Automatically copies the generated password to the clipboard.
-
-\* Reports the password's entropy (strength).
+* **Calculates Entropy:** After generation, the tool calculates and displays the password's entropy in bits, giving a clear, mathematical measure of its strength.
 
 
 
-\## Installation
+## Features
+
+* Generate passwords of any length.
+
+* Customize character sets (include/exclude uppercase, lowercase, digits, symbols).
+
+* Automatically copies the generated password to the clipboard.
+
+* Reports the password's entropy (strength).
 
 
 
-1\.  Clone the repository:
-
-&nbsp;   ```bash
-
-&nbsp;   git clone \[https://github.com/KareesaRao/secure-pass-generator.git](https://github.com/KareesaRao/secure-pass-generator.git)
-
-&nbsp;   cd secure-pass-generator
-
-&nbsp;   ```
+## Installation
 
 
 
-2\.  Create and activate a virtual environment:
+1.  Clone the repository:
 
-&nbsp;   ```bash
+   ```bash
+   git clone \[https://github.com/KareesaRao/secure-pass-generator.git](https://github.com/KareesaRao/secure-pass-generator.git)
+   cd secure-pass-generator
+   ```
 
-&nbsp;   # On Windows
+2.  Create and activate a virtual environment:
 
-&nbsp;   python -m venv venv
+   ```bash
+   # On Windows
+   python -m venv venv
+   .\\venv\\Scripts\\activate
+   ```
 
-&nbsp;   .\\venv\\Scripts\\activate
+3.  Install dependencies:
 
-&nbsp;   ```
-
-
-
-3\.  Install dependencies:
-
-&nbsp;   ```bash
-
-&nbsp;   pip install -r requirements.txt
-
-&nbsp;   ```
-
+   ```bash
+   pip install -r requirements.txt
+   ```
 
 
-\## Usage
+## Usage
 
 
 
@@ -80,9 +66,10 @@ The tool is run from the command line.
 
 
 
-\*\*Default (16-character password with all character sets):\*\*
+**Default (16-character password with all character sets):**
 
 ```bash
 
 python pass\_gen.py
+```
 
