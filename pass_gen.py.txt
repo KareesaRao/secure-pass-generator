@@ -1,0 +1,144 @@
+import secrets
+import string
+import argparse
+import pyperclip
+import math
+import random # Only used for shuffling, which is safe
+
+def generate_secure_password(length, use_upper, use_lower, use_digits, use_symbols):
+    """
+    Generates a cryptographically secure password, ensuring all
+    specified character sets are included.
+    """
+    
+    # 1. Build the total character pool (alphabet)
+    alphabet = ""
+    # We also build a list of guaranteed characters to ensure complexity
+    guaranteed_chars = []
+    
+    if use_lower:
+        alphabet += string.ascii_lowercase
+        # Use secrets.choice() for all secure random selections
+        guaranteed_chars.append(secrets.choice(string.ascii_lowercase))
+        
+    if use_upper:
+        alphabet += string.ascii_uppercase
+        guaranteed_chars.append(secrets.choice(string.ascii_uppercase))
+
+    if use_digits:
+        alphabet += string.digits
+        guaranteed_chars.append(secrets.choice(string.digits))
+
+    if use_symbols:
+        alphabet += string.punctuation
+        guaranteed_chars.append(secrets.choice(string.punctuation))
+
+    # Fallback in case the user disables all character sets
+    if not alphabet:
+        print("Error: At least one character set (lower, upper, digits, symbols) must be enabled.")
+        return None, 0
+
+    # 2. Fill the rest of the password
+    remaining_length = length - len(guaranteed_chars)
+    
+    # Create the rest of the password using the secure secrets.choice
+    remaining_chars = [secrets.choice(alphabet) for _ in range(remaining_length)]
+    
+    password_list = guaranteed_chars + remaining_chars
+    
+    # 3. Shuffle the list
+    # It's safe to use random.shuffle here because the *elements*
+    # themselves were already chosen securely. We are just mixing them.
+    random.shuffle(password_list)
+    
+    password = "".join(password_list)
+    
+    # 4. Calculate entropy
+    # Entropy (in bits) = Password_Length * log2(Character_Pool_Size)
+    character_pool_size = len(alphabet)
+    entropy = length * math.log2(character_pool_size)
+    
+    return password, entropy
+
+def main():
+    """
+    Main function to parse arguments and run the generator.
+    """
+    # This creates the main parser for our command-line tool
+    parser = argparse.ArgumentParser(
+        description="Secure Password Generator CLI Tool",
+        formatter_class=argparse.RawTextHelpFormatter # Helps format the --help text
+    )
+    
+    # --- Argument Definitions ---
+    parser.add_argument(
+        "-l", "--length",
+        type=int,
+        default=16,
+        help="Specify the password length. Default: 16"
+    )
+    
+    # These flags are "store_false", meaning they are True by default.
+    # Adding the flag (e.g., --no-upper) sets them to False.
+    parser.add_argument(
+        "--no-upper",
+        action="store_false",
+        dest="uppercase",
+        help="Exclude uppercase letters. (Included by default)"
+    )
+    parser.add_argument(
+        "--no-lower",
+        action="store_false",
+        dest="lowercase",
+        help="Exclude lowercase letters. (Included by default)"
+    )
+    parser.add_argument(
+        "--no-digits",
+        action="store_false",
+        dest="digits",
+        help="Exclude digits. (Included by default)"
+    )
+    parser.add_argument(
+        "--no-symbols",
+        action="store_false",
+        dest="symbols",
+        help="Exclude symbols. (Included by default)"
+    )
+    
+    # Parse the arguments provided by the user
+    args = parser.parse_args()
+    
+    # --- Generate the password ---
+    try:
+        # Check for a valid length
+        if args.length <= 0:
+            raise ValueError("Password length must be a positive number.")
+            
+        password, entropy = generate_secure_password(
+            args.length,
+            args.uppercase,
+            args.lowercase,
+            args.digits,
+            args.symbols
+        )
+        
+        if password:
+            # --- Copy to clipboard ---
+            pyperclip.copy(password)
+            
+            # --- Print results ---
+            print("\n" + "="*30)
+            print("  SECURE PASSWORD GENERATED")
+            print("="*30)
+            print(f"  Password: {password}")
+            print(f"  Length:   {args.length} characters")
+            # .2f formats the entropy to 2 decimal places
+            print(f"  Entropy:  {entropy:.2f} bits") 
+            print("\n  [Copied to clipboard!]")
+            
+    except Exception as e:
+        print(f"\nAn error occurred: {e}")
+
+# This ensures the main() function only runs when the script is executed directly
+if __name__ == "__main__":
+    main()
